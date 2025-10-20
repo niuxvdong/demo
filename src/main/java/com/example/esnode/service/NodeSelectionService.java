@@ -21,12 +21,18 @@ public class NodeSelectionService {
     public NodeInfo selectNode(NodeSelectionStrategy strategy) {
         List<NodeInfo> nodes = registryService.getActiveNodes();
         if (nodes.isEmpty()) return null;
-        return switch (strategy) {
-            case RANDOM -> nodes.get(random.nextInt(nodes.size()));
-            case ROUND_ROBIN -> selectRoundRobin(nodes);
-            case WEIGHTED -> selectWeighted(nodes);
-            case LEAST_LOADED -> selectLeastLoaded(nodes);
-        };
+        switch (strategy) {
+            case RANDOM:
+                return nodes.get(random.nextInt(nodes.size()));
+            case ROUND_ROBIN:
+                return selectRoundRobin(nodes);
+            case WEIGHTED:
+                return selectWeighted(nodes);
+            case LEAST_LOADED:
+                return selectLeastLoaded(nodes);
+            default:
+                return nodes.get(0);
+        }
     }
 
     private NodeInfo selectRoundRobin(List<NodeInfo> nodes) {

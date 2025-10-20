@@ -3,7 +3,7 @@ package com.example.esnode.controller;
 import com.example.esnode.dto.IndexDocRequest;
 import com.example.esnode.dto.SearchRequestDto;
 import com.example.esnode.service.ElasticsearchService;
-import jakarta.validation.Valid;
+import javax.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

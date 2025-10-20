@@ -2,14 +2,16 @@
 
 Spring Boot project demonstrating:
 - Elasticsearch-based indexing: create index, index/search/delete docs
-- Node selection strategies (RANDOM, ROUND_ROBIN, WEIGHTED, LEAST_LOADED)
+- File transfer APIs with pluggable storage (Local FS by default, MinIO optional)
+- Reusable node selection strategies (RANDOM, ROUND_ROBIN, WEIGHTED, LEAST_LOADED) independent of Elasticsearch
 - Redis-backed heartbeat registry storing live node metrics and computed weights
 
 ## Requirements
-- Java 17+
-- Maven 3.9+
-- Elasticsearch 8.x reachable at `http://localhost:9200` (configurable via `spring.elasticsearch.uris`)
+- Java 8+
+- Maven 3.8+
+- Elasticsearch 7.x reachable at `http://localhost:9200` (configurable via `spring.elasticsearch.rest.uris`)
 - Redis reachable at `localhost:6379` (configurable via `spring.redis.*`)
+- Optional MinIO at `http://localhost:9000` for object storage
 
 ## Build & Run
 ```
@@ -57,9 +59,18 @@ Heartbeat TTL is controlled by `app.nodes.heartbeat-ttl-seconds`.
 - GET `/api/es/search?indexName=my-index&field=content&q=hello`
 - DELETE `/api/es/doc/{indexName}/{id}`
 
+### File Transfer
+- POST `/api/files/upload` with multipart form-data `file` parameter
+- GET `/api/files/{id}/meta` returns stored metadata
+- GET `/api/files/{id}/download` downloads the file
+- DELETE `/api/files/{id}` deletes the file and metadata
+
+Storage can be switched via `app.storage.type` property: `local` (default) or `minio`.
+
 ## Notes
 - Heartbeat data is stored as:
   - Key `node:{id}` -> JSON (TTL)
   - Sorted-set `nodes:active` -> member `{id}`, score = last heartbeat timestamp
   - Key `nodes:rr:counter` -> round-robin global counter
+- File metadata: key `file:meta:{id}` -> JSON
 - Effective weight = baseWeight * (0.2 + 0.8 * (1 - avg(cpu, mem))) to prefer less-loaded nodes while keeping a minimum base weight.

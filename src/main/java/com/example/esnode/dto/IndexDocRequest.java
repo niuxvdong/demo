@@ -1,6 +1,6 @@
 package com.example.esnode.dto;
 
-import jakarta.validation.constraints.NotBlank;
+import javax.validation.constraints.NotBlank;
 import java.util.Map;
 
 public class IndexDocRequest {

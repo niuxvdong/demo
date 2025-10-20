@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
@@ -70,7 +71,7 @@ public class NodeRegistryService {
         long cutoff = Instant.now().minusSeconds(heartbeatTtlSeconds).toEpochMilli();
         Set<String> activeIds = redis.opsForZSet().rangeByScore(ZSET_ACTIVE, cutoff, Double.POSITIVE_INFINITY);
         if (activeIds == null || activeIds.isEmpty()) {
-            return List.of();
+            return Collections.emptyList();
         }
         List<NodeInfo> nodes = new ArrayList<>(activeIds.size());
         for (String id : activeIds) {

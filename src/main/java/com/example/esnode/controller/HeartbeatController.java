@@ -3,7 +3,7 @@ package com.example.esnode.controller;
 import com.example.esnode.dto.NodeHeartbeatRequest;
 import com.example.esnode.model.NodeInfo;
 import com.example.esnode.service.NodeRegistryService;
-import jakarta.validation.Valid;
+import javax.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

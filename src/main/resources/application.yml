@@ -2,10 +2,15 @@ spring:
   application:
     name: es-node-selector
   elasticsearch:
-    uris: http://localhost:9200
+    rest:
+      uris: http://localhost:9200
   redis:
     host: localhost
     port: 6379
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
 
 server:
   port: 8080
@@ -13,6 +18,15 @@ server:
 app:
   nodes:
     heartbeat-ttl-seconds: 45
+  storage:
+    type: local # local|minio
+    local:
+      base-path: uploads
+    minio:
+      endpoint: http://localhost:9000
+      access-key: minioadmin
+      secret-key: minioadmin
+      bucket: files
 
 logging:
   level:
